@@ -38,8 +38,8 @@ nav ul a.on{background:var(--ink);color:var(--cream)}
 /* hero */
 .hero{padding:72px 0 96px}
 .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
-.hero h1{font:800 clamp(2.6rem,6.2vw,4.8rem)/1.02 var(--serif);letter-spacing:-.02em}
-.hero h1 span{background:var(--ochre);padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1{font:800 clamp(2.6rem,6.2vw,4.8rem)/1.15 var(--serif);letter-spacing:-.02em}
+.hero h1 span{background:var(--ochre);padding:.06em .18em .12em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero h1 .gap{display:block;height:.42em;background:none;padding:0;border-radius:0}
 .hero h1 + .btns{margin-top:32px}
 .hero p{font-size:1.2rem;max-width:44ch;margin:24px 0 32px}
@@ -88,13 +88,11 @@ a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
 .timeline li::before{content:"";position:absolute;left:-11px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--ochre);border:2px solid var(--ink)}
 .timeline h3{font:600 1.3rem var(--serif)}
 .timeline .when{color:var(--rust);font-weight:700;font-size:.95rem}
-.speaking{margin-top:24px;background:var(--olive);color:#fff;border-radius:var(--radius);padding:24px 28px;border:2px solid var(--ink)}
-.speaking h3{font:600 1.3rem var(--serif);margin-bottom:8px}
 
 /* kind words */
 .kind{background:var(--ochre);border-block:2px solid var(--ink)}
 .kind .lede{color:var(--ink)}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;align-items:start}
 .shots figure{margin:0;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--cream)}
 .shots img{width:100%;display:block}
 .shots .ph{padding:40px 20px;text-align:center;color:var(--muted);border-style:dashed}
@@ -194,7 +192,6 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;borde
     <h2>Experience</h2>
     <p class="lede">Nearly ten years of building software.</p>
     <ul class="timeline" id="timeline"></ul>
-    <div class="speaking" id="speaking"></div>
   </div>
 </section>
 
@@ -258,10 +255,6 @@ const SITE = {
     { role: "Software Engineer", company: "Robin Powered", when: "Nov 2019 to Jul 2021", summary: "Built full-stack product features on the web app in React and JavaScript." },
     { role: "Web Developer", company: "LightForce Orthodontics", when: "Apr 2018 to Apr 2019", summary: "Automated the CI/CD pipeline on AWS with Elastic Beanstalk, CloudWatch, and CloudFront. Added Amazon SES to the API and covered the work with unit tests." }
   ],
-  speaking: {
-    title: "Speaking and workshops",
-    text: "List the workshops you've run, who attended, and what they learned. Numbers help, for example the group size."
-  },
   // Screenshots of testimonials: put files in images/ and list the paths.
   testimonials: [
     "images/kind-1.png",
@@ -333,7 +326,6 @@ $("projects-grid").innerHTML = cards(SITE.projects, p => `
 
 $("timeline").innerHTML = SITE.experience.map(e =>
   `<li><span class="when">${esc(e.when)}</span><h3>${esc(e.role)}${e.company ? `, ${esc(e.company)}` : ""}</h3><p>${esc(e.summary)}</p></li>`).join("");
-$("speaking").innerHTML = `<h3>${esc(SITE.speaking.title)}</h3><p>${esc(SITE.speaking.text)}</p>`;
 
 $("shots").innerHTML = SITE.testimonials.length
   ? SITE.testimonials.map(s => `<figure><img src="${esc(s)}" alt="Testimonial from someone I mentored" loading="lazy"></figure>`).join("")
