@@ -1,14 +1,355 @@
 <!DOCTYPE html>
-<html>
-    <head>
-      <title>Example</title>
-      <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Developer Advocate</title>
+<meta name="description" content="Software engineer turned developer advocate. Talks, writing, and projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF3E1; --sand:#F1E2C3; --ink:#3A2619; --muted:#7A6350;
+  --rust:#B8431E; --ochre:#EBA52A; --olive:#5F7330; --clay:#E9C9A0;
+  --radius:18px;
+  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--cream);color:var(--ink);font:400 1.05rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+h2{font:800 clamp(2rem,4vw,2.8rem)/1.1 var(--serif);margin-bottom:12px}
+.lede{color:var(--muted);max-width:56ch;margin-bottom:36px}
 
-      <link rel="stylesheet" type="text/css" href="main.css">
-      <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
-      <script src="index.js" type="text/javascript" charset="utf-8" defer></script>
-    </head>
-    <body class="container-fluid">
-      <h1> Portfolio Template </h1>
-    </body>
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(251,243,225,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.2rem var(--serif);text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;padding:0}
+nav ul a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.95rem}
+nav ul a:hover{background:var(--sand)}
+nav ul a.on{background:var(--ink);color:var(--cream)}
+.menu{display:none;background:none;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 .95rem var(--sans);color:var(--ink);cursor:pointer}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font:800 clamp(2.6rem,6.2vw,4.8rem)/1.02 var(--serif);letter-spacing:-.02em}
+.hero h1 span{background:var(--ochre);padding:0 .18em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero h1 .gap{display:block;height:.42em;background:none;padding:0;border-radius:0}
+.hero h1 + .btns{margin-top:32px}
+.hero p{font-size:1.2rem;max-width:44ch;margin:24px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;border:2px solid var(--ink);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.blocks{position:relative;aspect-ratio:1;max-width:380px;justify-self:center;width:100%}
+.blocks i{position:absolute;display:block;border:2px solid var(--ink)}
+.blocks i:nth-child(1){inset:0 30% 30% 0;background:var(--rust);border-radius:50% 50% 50% 8px}
+.blocks i:nth-child(2){inset:18% 0 0 36%;background:var(--ochre);border-radius:var(--radius)}
+.blocks i:nth-child(3){inset:56% 52% 4% 8%;background:var(--olive);border-radius:99px}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* about */
+.about{background:var(--sand);border-block:2px solid var(--ink)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.photo{aspect-ratio:4/5;border:2px solid var(--ink);border-radius:var(--radius);background:var(--clay);overflow:hidden;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+.photo:has(img){padding:0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about p+p{margin-top:16px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;list-style:none;padding:0}
+.facts li{background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:500;font-size:.95rem}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:#fff8ea;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
+.thumb{aspect-ratio:16/9;background:var(--clay);border-bottom:2px solid var(--ink);display:grid;place-items:center;color:var(--muted);font-weight:500;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:600 1.25rem/1.25 var(--serif)}
+.card .meta{color:var(--muted);font-size:.92rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags b{font-size:.8rem;font-weight:500;background:var(--olive);color:#fff;border-radius:99px;padding:2px 10px}
+.links{display:flex;gap:16px;font-weight:700;font-size:.95rem;padding-top:6px}
+.links a{color:var(--rust)}
+.empty{border-style:dashed;background:transparent}
+.empty .body{color:var(--muted)}
+
+/* experience */
+.timeline{list-style:none;padding:0;border-left:3px solid var(--ink);margin-left:8px}
+.timeline li{position:relative;padding:0 0 32px 32px}
+.timeline li::before{content:"";position:absolute;left:-11px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--ochre);border:2px solid var(--ink)}
+.timeline h3{font:600 1.3rem var(--serif)}
+.timeline .when{color:var(--rust);font-weight:700;font-size:.95rem}
+.speaking{margin-top:24px;background:var(--olive);color:#fff;border-radius:var(--radius);padding:24px 28px;border:2px solid var(--ink)}
+.speaking h3{font:600 1.3rem var(--serif);margin-bottom:8px}
+
+/* kind words */
+.kind{background:var(--ochre);border-block:2px solid var(--ink)}
+.kind .lede{color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shots figure{margin:0;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--cream)}
+.shots img{width:100%;display:block}
+.shots .ph{padding:40px 20px;text-align:center;color:var(--muted);border-style:dashed}
+
+/* contact */
+.contact{text-align:center}
+.contact .lede{margin-inline:auto}
+.contact .btns{justify-content:center}
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:2px solid var(--ink)}
+
+@media (max-width:820px){
+  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  .blocks{max-width:240px;justify-self:start}
+  .photo{max-width:320px}
+  .shots{grid-template-columns:1fr}
+  .menu{display:block}
+  nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--cream);padding:12px 24px 20px;border-bottom:2px solid var(--ink)}
+  nav ul.open{display:flex}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{animation:none}
+  .btn,.card{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="navlist">Menu</button>
+    <ul id="navlist">
+      <li><a href="#about">About</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#kind-words">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="rise" id="h-tagline"></h1>
+      <p class="rise d" id="h-sub"></p>
+      <div class="btns rise d">
+        <a class="btn primary" href="#talks">Watch my talks</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="blocks rise d" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="photo" id="photo">Add your photo at images/me.jpg</div>
+    <div>
+      <h2>About me</h2>
+      <div id="bio"></div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="talks">
+  <div class="wrap">
+    <h2>Talks and videos</h2>
+    <p class="lede">Recorded talks and demos. Click a card to watch.</p>
+    <div class="grid" id="talks-grid"></div>
+  </div>
+</section>
+
+<section id="writing" style="background:var(--sand);border-block:2px solid var(--ink)">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <p class="lede">Tutorials and write-ups on what I build and learn.</p>
+    <div class="grid" id="writing-grid"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Open source work and portfolio builds, each written up as something you can follow along with.</p>
+    <div class="grid" id="projects-grid"></div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--sand);border-block:2px solid var(--ink)">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Nearly ten years of building software.</p>
+    <ul class="timeline" id="timeline"></ul>
+    <div class="speaking" id="speaking"></div>
+  </div>
+</section>
+
+<section class="kind" id="kind-words">
+  <div class="wrap">
+    <h2>Testimonials</h2>
+    <p class="lede">What people I've mentored and taught have said.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lede">Hiring for developer advocacy, or want me to speak or run a workshop? Send a note.</p>
+    <div class="btns" id="contact-links"></div>
+  </div>
+</section>
+
+<footer><div class="wrap" id="footer"></div></footer>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK. Everything on the page comes from here.
+   Leave a list empty ([]) and placeholders will show.
+   ===================================================== */
+const SITE = {
+  name: "Dahnaya Joyner",
+  tagline: "Combining my passions: Building software and teaching it",
+  subtitle: "",
+  photo: "images/me.jpg",
+  bio: [
+    "I'm a software engineer who loves building technology and exploring what's possible with it! Teaching and mentoring have always been just as important to me as writing code, and I've spent years sharing my knowledge with aspiring developers and fellow engineers. Now, I'm bringing those two passions together to help developers discover new tools, navigate emerging technologies, and get more out of the products they use. I believe some of the best learning happens when knowledge is shared and ideas are put into practice. Developer Advocacy is the perfect intersection of my experience as an engineer and my passion for teaching!"
+  ],
+  facts: ["TypeScript", "JavaScript", "React", "GitHub", "CI/CD", "API", "MCP", "Public speaking", "Workshops", "Mentoring"],
+
+  // Talks: for YouTube, paste the full watch URL and the thumbnail loads automatically.
+  // For other hosts, add thumbnail: "images/talk1.jpg"
+  talks: [
+    { title: "Debugging Workshop", event: "Algorythm", url: "https://youtu.be/uk7QWMe8_xs?si=dwI6jOSHndHBXrC9", thumbnail: "" },
+    { title: "Think Like an Engineer: Build an Interactive Game", event: "Black Girls Leadership Academy", url: "https://youtu.be/Tda2PdlH46k?is=KJizJmt35mfK5M-m", thumbnail: "" },
+    { title: "Beginner JavaScript Study Group", event: "Frontend Queens", url: "https://youtu.be/W8ix1l1nuo8?si=FgHWL7xcVfnwqloT", thumbnail: "" }
+  ],
+  writing: [
+    // { title: "", summary: "", url: "", thumbnail: "images/post1.jpg" }
+  ],
+  projects: [
+    {
+      title: "RAGDocs",
+      description: "An AI documentation assistant. Upload technical docs, ask a question, and get an answer grounded in the source, with citations.",
+      tags: ["TypeScript", "Next.js", "RAG"],
+      github: "https://github.com/deejay94/ragdocs",
+      demo: "",
+      thumbnail: "images/ragdocs.jpg"
+    }
+  ],
+  experience: [
+    { role: "Freelance Web Developer", company: "", when: "Jul 2025 to Present", summary: "Partner with clients on responsive websites and full-stack apps in React, Next.js, and TypeScript. Built an event discovery platform that reached about 2,000 users in a month, and automated booking, payments, and client workflows." },
+    { role: "Promoted to Senior Software Engineer", company: "Robin Powered", when: "Feb 2022 to Jul 2025", summary: "Led full-stack product work in React, TypeScript, and GraphQL, and shipped a React Native visitor-management app that generated $600K in six months. Owned mobile releases to the App Store and Google Play." },
+    { role: "Software Engineer", company: "Capital One", when: "Jul 2021 to Feb 2022", summary: "Integrated the QuickBooks API so the product could display, edit, and delete financial data. Mentored junior engineers on a React and TypeScript app and set team coding standards through code review." },
+    { role: "Software Engineer", company: "Robin Powered", when: "Nov 2019 to Jul 2021", summary: "Built full-stack product features on the web app in React and JavaScript." },
+    { role: "Web Developer", company: "LightForce Orthodontics", when: "Apr 2018 to Apr 2019", summary: "Automated the CI/CD pipeline on AWS with Elastic Beanstalk, CloudWatch, and CloudFront. Added Amazon SES to the API and covered the work with unit tests." }
+  ],
+  speaking: {
+    title: "Speaking and workshops",
+    text: "List the workshops you've run, who attended, and what they learned. Numbers help, for example the group size."
+  },
+  // Screenshots of testimonials: put files in images/ and list the paths.
+  testimonials: [
+    "images/kind-1.png",
+    "images/kind-2.png",
+    "images/kind-3.png",
+    "images/kind-4.png",
+    "images/kind-5.png",
+    "images/kind-6.png"
+  ],
+  contact: [
+    { label: "Email", url: "mailto:dahjoyner12@gmail.com", primary: true },
+    { label: "GitHub", url: "https://github.com/deejay94" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/dahnayajoyner/" },
+    { label: "X or Bluesky", url: "" }
+  ]
+};
+/* ===================== end of editable block ===================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ytId = u => { const m = (u||"").match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m && m[1]; };
+const thumbFor = (item) => item.thumbnail || (ytId(item.url) ? `https://img.youtube.com/vi/${ytId(item.url)}/hqdefault.jpg` : "");
+const thumbHtml = (src, label) => `<div class="thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">` : esc(label)}</div>`;
+
+document.title = `${SITE.name} | Developer Advocate`;
+$("logo").textContent = SITE.name;
+const taglineSplit = SITE.tagline.match(/^(.*?\.)\s+(.*)$/) || SITE.tagline.match(/^(.*?):\s+(.*)$/);
+if (taglineSplit) {
+  const head = taglineSplit[1] + (taglineSplit[1].endsWith(".") ? "" : ":");
+  $("h-tagline").innerHTML = `${esc(head)}<span class="gap"></span><span>${esc(taglineSplit[2])}</span>`;
+} else {
+  $("h-tagline").textContent = SITE.tagline;
+}
+if (SITE.subtitle) $("h-sub").textContent = SITE.subtitle;
+else $("h-sub").remove();
+$("bio").innerHTML = SITE.bio.map(p => `<p>${esc(p)}</p>`).join("");
+$("facts").innerHTML = SITE.facts.map(f => `<li>${esc(f)}</li>`).join("");
+$("footer").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+
+const img = new Image();
+img.onload = () => { $("photo").textContent = ""; $("photo").appendChild(Object.assign(img, {alt: `Photo of ${SITE.name}`})); };
+img.src = SITE.photo;
+
+function cards(list, render, emptyText) {
+  return list.length ? list.map(render).join("") :
+    `<div class="card empty"><div class="thumb">Coming soon</div><div class="body"><h3>${emptyText}</h3></div></div>`;
+}
+$("talks-grid").innerHTML = cards(SITE.talks, t => {
+  const inner = `${thumbHtml(thumbFor(t), "Add a video link")}<div class="body"><h3>${esc(t.title)}</h3><span class="meta">${esc(t.event)}</span></div>`;
+  return t.url ? `<a class="card" href="${esc(t.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card empty">${inner}</div>`;
+}, "Your demo video goes here");
+
+$("writing-grid").innerHTML = cards(SITE.writing, p => {
+  const inner = `${thumbHtml(p.thumbnail, "")}<div class="body"><h3>${esc(p.title)}</h3><span class="meta">${esc(p.summary)}</span></div>`;
+  return p.url ? `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`;
+}, "Your first post goes here");
+if (!SITE.writing.length) {
+  $("writing").hidden = true;
+  const writingLink = document.querySelector('#navlist a[href="#writing"]');
+  if (writingLink) writingLink.parentElement.remove();
+}
+
+$("projects-grid").innerHTML = cards(SITE.projects, p => `
+  <div class="card">${thumbHtml(p.thumbnail, "")}<div class="body">
+    <h3>${esc(p.title)}</h3><span class="meta">${esc(p.description)}</span>
+    <div class="tags">${(p.tags||[]).map(t => `<b>${esc(t)}</b>`).join("")}</div>
+    <div class="links">${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ""}</div>
+  </div></div>`, "Your first project goes here");
+
+$("timeline").innerHTML = SITE.experience.map(e =>
+  `<li><span class="when">${esc(e.when)}</span><h3>${esc(e.role)}${e.company ? `, ${esc(e.company)}` : ""}</h3><p>${esc(e.summary)}</p></li>`).join("");
+$("speaking").innerHTML = `<h3>${esc(SITE.speaking.title)}</h3><p>${esc(SITE.speaking.text)}</p>`;
+
+$("shots").innerHTML = SITE.testimonials.length
+  ? SITE.testimonials.map(s => `<figure><img src="${esc(s)}" alt="Testimonial from someone I mentored" loading="lazy"></figure>`).join("")
+  : `<figure class="ph">Add testimonial screenshots to images/ and list them in the editable block.</figure>`;
+
+$("contact-links").innerHTML = SITE.contact.filter(c => c.url).map(c =>
+  `<a class="btn${c.primary ? " primary" : ""}" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("");
+
+/* nav: highlight current section, mobile menu */
+const links = [...document.querySelectorAll("#navlist a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), {rootMargin: "-45% 0px -50% 0px"});
+links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+$("menu").onclick = () => { const o = $("navlist").classList.toggle("open"); $("menu").setAttribute("aria-expanded", o); };
+links.forEach(a => a.addEventListener("click", () => { $("navlist").classList.remove("open"); $("menu").setAttribute("aria-expanded", false); }));
+</script>
+</body>
 </html>
