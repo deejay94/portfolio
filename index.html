@@ -36,7 +36,7 @@ nav ul a.on{background:var(--ink);color:var(--cream)}
 .menu{display:none;background:none;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;font:500 .95rem var(--sans);color:var(--ink);cursor:pointer}
 
 /* hero */
-.hero{padding:72px 0 96px}
+.hero{padding:32px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .hero h1{font:800 clamp(2.6rem,6.2vw,4.8rem)/1.15 var(--serif);letter-spacing:-.02em}
 .hero h1 span{background:var(--ochre);padding:.06em .18em .12em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -88,6 +88,10 @@ a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
 .timeline li::before{content:"";position:absolute;left:-11px;top:8px;width:19px;height:19px;border-radius:50%;background:var(--ochre);border:2px solid var(--ink)}
 .timeline h3{font:600 1.3rem var(--serif)}
 .timeline .when{color:var(--rust);font-weight:700;font-size:.95rem}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;justify-content:center;margin-inline:auto}
+.track{font:600 1.45rem var(--serif);margin:28px 0 18px}
+.timeline li:last-child{padding-bottom:0}
+#experience{padding-bottom:40px}
 
 /* kind words */
 .kind{background:var(--ochre);border-block:2px solid var(--ink)}
@@ -104,7 +108,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
 footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:2px solid var(--ink)}
 
 @media (max-width:820px){
-  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  .hero .wrap,.about .wrap,.tracks{grid-template-columns:1fr}
   .blocks{max-width:240px;justify-self:start}
   .photo{max-width:320px}
   .shots{grid-template-columns:1fr}
@@ -190,8 +194,17 @@ footer{padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem;borde
 <section id="experience" style="background:var(--sand);border-block:2px solid var(--ink)">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="lede">Nearly ten years of building software.</p>
-    <ul class="timeline" id="timeline"></ul>
+    <p class="lede">Nearly ten years of building software, and teaching it along the way.</p>
+    <div class="tracks">
+      <div>
+        <h3 class="track">Building software</h3>
+        <ul class="timeline" id="timeline"></ul>
+      </div>
+      <div>
+        <h3 class="track">Teaching</h3>
+        <ul class="timeline" id="teaching"></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -254,6 +267,11 @@ const SITE = {
     { role: "Software Engineer", company: "Capital One", when: "Jul 2021 to Feb 2022", summary: "Integrated the QuickBooks API so the product could display, edit, and delete financial data. Mentored junior engineers on a React and TypeScript app and set team coding standards through code review." },
     { role: "Software Engineer", company: "Robin Powered", when: "Nov 2019 to Jul 2021", summary: "Built full-stack product features on the web app in React and JavaScript." },
     { role: "Web Developer", company: "LightForce Orthodontics", when: "Apr 2018 to Apr 2019", summary: "Automated the CI/CD pipeline on AWS with Elastic Beanstalk, CloudWatch, and CloudFront. Added Amazon SES to the API and covered the work with unit tests." }
+  ],
+  teaching: [
+    { role: "Developer Advocate", company: "Front End Queens", when: "Jul 2024 to Present", summary: "Run workshops and talks on advanced JavaScript, and write lessons that make those ideas easier to use. Mentor developers on the work itself and on their careers." },
+    { role: "Lead Instructor", company: "Black Girls Code", when: "Jun 2025", summary: "Adapted the curriculum and wrote daily lessons for a weeklong AI bootcamp for 30 fourth-grade students. Taught p5.js, prompt engineering, and generative AI, and took each project from an idea to a showcase for parents." },
+    { role: "Front-end Instructor", company: "Tech Elevator", when: "Jan 2023 to Apr 2023", summary: "Taught JavaScript, the DOM, and Vue.js to a cohort of 20 students through lectures and hands-on projects. Worked with other instructors and teaching assistants to check progress and help students through the hard parts." }
   ],
   // Screenshots of testimonials: put files in images/ and list the paths.
   testimonials: [
@@ -324,8 +342,10 @@ $("projects-grid").innerHTML = cards(SITE.projects, p => `
     <div class="links">${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>` : ""}</div>
   </div></div>`, "Your first project goes here");
 
-$("timeline").innerHTML = SITE.experience.map(e =>
-  `<li><span class="when">${esc(e.when)}</span><h3>${esc(e.role)}${e.company ? `, ${esc(e.company)}` : ""}</h3><p>${esc(e.summary)}</p></li>`).join("");
+const timelineItem = e =>
+  `<li>${e.when ? `<span class="when">${esc(e.when)}</span>` : ""}<h3>${esc(e.role)}${e.company ? `, ${esc(e.company)}` : ""}</h3><p>${esc(e.summary)}</p></li>`;
+$("timeline").innerHTML = SITE.experience.map(timelineItem).join("");
+$("teaching").innerHTML = SITE.teaching.map(timelineItem).join("");
 
 $("shots").innerHTML = SITE.testimonials.length
   ? SITE.testimonials.map(s => `<figure><img src="${esc(s)}" alt="Testimonial from someone I mentored" loading="lazy"></figure>`).join("")
